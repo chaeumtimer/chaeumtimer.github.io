@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>채움 타이머 · 혼자서도 함께도, 목표한 시간을 채워요</title>
+  <meta name="description" content="독서, 공부, 운동에 쓰고 싶은 시간을 정해 보세요. 채움 타이머가 목표까지 하루에 얼마나 더 하면 좋을지 알려드려요. 친구들과 그룹 목표도 함께 채울 수 있어요.">
+  <meta name="theme-color" content="#e1e8fb">
+  <link rel="canonical" href="https://chaeumtimer.github.io/about.html">
+  <link rel="icon" href="about/icon.png">
+  <link rel="apple-touch-icon" href="about/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="채움 타이머">
+  <meta property="og:description" content="하루 20분씩, 30일이면 10시간. 혼자서도 친구와 함께도, 목표한 시간을 채워 보세요.">
+  <meta property="og:url" content="https://chaeumtimer.github.io/about.html">
+  <meta property="og:image" content="https://chaeumtimer.github.io/about/icon.png">
+  <style>
+    :root {
+      --ink: #1d2843;
+      --blue: #5068a5;
+      --body: #47536c;
+      --line: #e3e5ec;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+      letter-spacing: -.025em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, p { margin: 0; }
+    h1, h2 { letter-spacing: -.045em; text-wrap: balance; }
+    a { text-decoration: none; color: inherit; }
+    a:hover { text-decoration: underline; text-underline-offset: .3em; }
+    :focus-visible { outline: 3px solid #405795; outline-offset: 5px; }
+    img, svg { display: block; }
+    .wrap { width: min(86%, 1100px); margin-inline: auto; }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.25rem; font-weight: 750; letter-spacing: -.045em; }
+    .brand img { width: 2.25rem; height: auto; border-radius: 24%; }
+    .mast { display: flex; align-items: center; justify-content: space-between; padding-block: 1.55rem; }
+    nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.6rem); font-weight: 550; }
+    .hero {
+      --scene-height: min(52%, 34vw);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: radial-gradient(ellipse 75% 85% at 15% 42%, #ffffffbf, transparent),
+                  linear-gradient(#cfdef8, #e1e2f9 44%, #ffdfc8 76%, #f9c9ae);
+    }
+    .hero::before {
+      content: "";
+      position: absolute; z-index: -2; left: 42.6%; bottom: calc(var(--scene-height) * .51);
+      transform: translate(-50%, 50%); width: min(8vw, 120px); aspect-ratio: 1;
+      border-radius: 50%; background: #fffbee;
+    }
+    .landscape { position: absolute; z-index: -1; bottom: 0; width: 100%; height: var(--scene-height); }
+    .intro {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      align-items: center;
+      padding-block: clamp(2.5rem, 4vw, 4rem) clamp(5rem, 8vw, 8rem);
+    }
+    .pitch { padding-bottom: 5.75rem; }
+    h1 { font-size: clamp(2.1rem, 5.05vw, 4.25rem); font-weight: 800; line-height: 1.25; }
+    h1 span { color: var(--blue); }
+    .pitch p { color: var(--body); font-size: clamp(1rem, 1.5vw, 1.25rem); margin: 1.45rem 0 2.1rem; line-height: 1.8; }
+    .download {
+      display: inline-flex; gap: .65rem; align-items: center; justify-content: center;
+      background: #192137; color: white; padding: .95rem 1.6rem;
+      border-radius: 1rem; font-size: 1.08rem; font-weight: 600;
+      box-shadow: 0 6px 18px #21305215;
+    }
+    .download:hover { background: #374871; text-decoration: none; }
+    .phone {
+      --rim: 3.15%;
+      position: relative;
+      width: clamp(218px, 21.5vw, 295px);
+      justify-self: center; aspect-ratio: 1 / 2.1;
+      border-radius: 15.6% / 7.43%; background: #16171b;
+      box-shadow: 0 0 0 1px #252735, inset 0 0 0 1px #a6a7b2, inset 0 0 0 3px #474958,
+                  inset 0 0 0 4px #111, 7px 30px 50px -9px #1c274e59, 3px 8px 12px #19275429;
+      container-type: inline-size;
+    }
+    .phone img { position: absolute; width: 93.7%; height: 97%; inset: 1.5% var(--rim); border-radius: 13.45% / 6.2%; }
+    .phone::before, .phone::after { content: ""; z-index: 1; position: absolute; left: 50%; transform: translateX(-50%); background: #14151a; }
+    .phone::before { top: 2.65%; width: 27%; height: 3.75%; border-radius: 100px; }
+    .phone::after { bottom: 2.45%; width: 32%; height: .7%; border-radius: 100px; }
+    .status { position: absolute; z-index: 1; inset: 2.8% 9.5% auto 11%; display: flex; align-items: center; justify-content: space-between; font: 650 .55rem/2 system-ui; font-size: 3.5cqw; color: #202127; }
+    .status svg { width: 21%; }
+    .section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
+    h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); line-height: 1.32; }
+    #features { display: grid; grid-template-columns: 48% 45%; gap: 0 7%; align-items: center; }
+    .features-copy { grid-column: 2; grid-row: 1; }
+    .eyebrow { color: var(--blue); font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+    .choices { margin-top: 2rem; }
+    .choices label { display: flex; align-items: flex-start; cursor: pointer; gap: 1.1rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+    .choices svg { width: 1.6rem; height: 1.6rem; flex-shrink: 0; margin-top: .25rem; }
+    .choices b { display: flex; gap: 1.1rem; align-items: center; font-size: 1.3rem; }
+    .choices span span { display: block; padding-left: 2.7rem; color: var(--body); margin-top: .32rem; font-size: 1.0625rem; }
+    .choices label:hover, .choices label:has(:checked) { color: var(--blue); }
+    .choices input { width: 1.05rem; height: 1.05rem; flex: none; accent-color: var(--blue); margin: .6rem 0 0 auto; order: 3; cursor: pointer; }
+    .preview { grid-column: 1; grid-row: 1; background: #edf0f8; border-radius: 2rem; padding: 3.6rem 0; display: grid; place-items: center; }
+    .preview .phone { width: min(62%, 246px); }
+    .preview img:not(:first-child),
+    #features:has(#timer:checked) .preview img,
+    #features:has(#group:checked) .preview img { display: none; }
+    #features:has(#timer:checked) .preview .timer,
+    #features:has(#group:checked) .preview .group { display: block; }
+    #features:has(#group:checked) .preview { background: #e8f1eb; }
+    #features:has(#timer:checked) .preview { background: #f2edf8; }
+    #faq { background: #f7f8fc; }
+    #faq .wrap { max-width: 815px; }
+    #faq h2 { margin-bottom: 2rem; }
+    details { border-top: 1px solid #dce0eb; }
+    details:last-of-type { border-bottom: 1px solid #dce0eb; }
+    summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.45rem 0; font-weight: 650; font-size: 1.1875rem; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font: 400 1.65rem/1 system-ui; color: var(--blue); }
+    details[open] summary::after { content: "−"; }
+    details p { line-height: 1.8; color: var(--body); padding-bottom: 1.65rem; max-width: 95%; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding-block: 2.5rem; }
+    footer nav { flex-wrap: wrap; font-size: .9375rem; color: var(--body); }
+    footer .brand { font-size: 1.0625rem; }
+    footer .brand img { width: 1.85rem; }
+
+    @media (max-width: 800px) {
+      .wrap { width: 90%; }
+      #features { grid-template-columns: 44% 50%; gap: 0 6%; }
+      .preview .phone { width: min(82%, 220px); }
+      .choices label { gap: .8rem; }
+      .choices span span { font-size: 1rem; }
+      .intro { padding-bottom: 4rem; }
+    }
+    @media (max-width: 680px) {
+      .mast { padding-block: 1.25rem; }
+      .mast .brand { font-size: 1.05rem; gap: .4rem; }
+      .mast .brand img { width: 1.95rem; }
+      nav { font-size: .9rem; }
+      .mast a[href="#faq"] { display: none; }
+      .intro { display: flex; flex-direction: column; text-align: center; gap: 2.65rem; padding-block: 2rem 3.5rem; }
+      h1 { font-size: clamp(2rem, 9.65vw, 3rem); }
+      .pitch { padding-bottom: 0; }
+      .pitch p { margin: 1.05rem auto 1.5rem; font-size: 1rem; line-height: 1.65; }
+      .download { font-size: 1rem; padding: .8rem 1.35rem; }
+      .intro .phone { width: min(62vw, 250px); }
+      .hero { --scene-height: min(75vw, 360px); }
+      .hero::before { left: 10.8%; width: 12vw; }
+      .landscape { width: 158%; left: -26%; }
+      .birds { transform: translate(350px, -50px); }
+      .pitch p { text-wrap: balance; }
+      #features { display: flex; flex-direction: column; align-items: stretch; }
+      .features-copy { text-align: center; }
+      .choices { display: grid; grid-template-columns: repeat(3,1fr); margin: 1.75rem 0 1.25rem; }
+      .choices label, .choices label > span { display: contents; }
+      .choices b { grid-row: 1; padding: .65rem .1rem; border: 0; border-radius: 1rem; align-items: center; flex-direction: column; gap: .3rem; }
+      .choices label:has(:checked) b { background-color: #edf0f8; }
+      .choices label:has(:focus-visible) b { outline: 3px solid var(--blue); }
+      .choices b { font-size: 1rem; }
+      .choices span span { display: none; }
+      .choices input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .preview { padding: 2.2rem 0; border-radius: 1.5rem; }
+      .preview .phone { width: min(70%, 240px); }
+      .choices label:has(:checked) span span { grid-column: 1 / -1; grid-row: 2; display: block; padding: 0; margin-top: 1.25rem; text-wrap: balance; }
+      summary { font-size: 1.0625rem; }
+      footer { flex-direction: column; }
+      footer nav { justify-content: center; }
+    }
+    @media (max-width: 350px) { .pitch p br { display: none; } }
+    @supports not selector(:has(*)) {
+      .choices { display: block; }
+      .choices label { display: block; cursor: auto; padding-block: .8rem; }
+      .choices input { display: none; }
+      .choices span span { display: block; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <header class="wrap mast">
+        <div class="brand"><img src="about/icon.png" alt="" width="180" height="180">채움 타이머</div>
+        <nav aria-label="주요 메뉴">
+          <a href="#features">기능 소개</a>
+          <a href="#faq">자주 묻는 질문</a>
+          <a href="support.html">고객지원</a>
+        </nav>
+      </header>
+      <div class="wrap intro">
+        <div class="pitch">
+          <h1>하루 20분씩,<br>30일이면 <span>10시간.</span></h1>
+          <p>독서, 공부, 운동에 쓰고 싶은 시간을 정해 보세요.<br> 채움이 하루에 얼마나 더 하면 좋을지 알려드려요.</p>
+          <a class="download" href="https://apps.apple.com/kr/app/id6815256788">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path d="M17.2.7c.2 2.6-2.1 5.2-4.7 5 .1-2.5 2.3-4.8 4.7-5Zm3.9 16.1c-.5 1.3-.8 1.9-1.5 3-1.1 1.6-2.2 3.5-4.1 3.5-1.5.1-2-1-4-1-1.9 0-2.5 1-4 1-1.7-.1-3-2-4.1-3.7C.1 14.5 1 6.3 6.9 6c1.7-.1 3.2 1.1 4.5 1.1 1.3 0 3.6-1.6 5.8-1.2 1 .1 2.8.5 4 2.2-4.2 2.4-3.9 7.1-.1 8.7Z"/>
+            </svg>
+            App Store에서 받기
+          </a>
+        </div>
+        <div class="phone">
+          <img src="about/01-personal-goals.png" width="1290" height="2796" alt="채움의 개인 목표 예시. 드럼 연습, 책 읽기, 러닝의 진행률과 남은 시간">
+          <div class="status" aria-hidden="true">9:41
+            <svg viewBox="0 0 56 12" fill="currentColor">
+              <path d="M0 11V8h3v3zm4 0V6h3v5zm4 0V4h3v7zm4 0V1h3v10zM26 11l-2-2a3 3 0 0 1 4 0ZM22 7l-1.4-1.5a8 8 0 0 1 10.8 0L30 7a6 6 0 0 0-8 0zm-2.5-2.7L18 2.8a13 13 0 0 1 16 0l-1.5 1.5a11 11 0 0 0-13 0Z"/>
+              <rect x="37" y="1.5" width="16" height="9" rx="2" stroke="currentColor" fill="none"/><rect x="38.6" y="3" width="12.8" height="6" rx="1"/><rect x="54.5" y="4" width="1.5" height="4" rx=".75"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <svg class="landscape" aria-hidden="true" viewBox="0 0 1440 440" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="water" x2="0" y2="1">
+            <stop stop-color="#ffe7ca"/><stop offset=".4" stop-color="#dfcfe0"/><stop offset="1" stop-color="#a6b5dd"/>
+          </linearGradient>
+          <linearGradient id="hills" x2=".15" y2="1">
+            <stop stop-color="#839ad0"/><stop offset="1" stop-color="#aebbe1"/>
+          </linearGradient>
+          <linearGradient id="shore" x2=".3" y2="1">
+            <stop stop-color="#657eb5"/><stop offset="1" stop-color="#435b91"/>
+          </linearGradient>
+          <path id="fir" d="M0 0l-4 16 2-1-5 10 3-1-6 13 4-2-8 15 6-2-8 15 14-3v7h4v-7l14 3-8-15 6 2-8-15 4 2-6-13 3 1-5-10 2 1Z"/>
+          <g id="grove">
+            <use href="#fir" transform="translate(3 38) scale(.65)"/>
+            <use href="#fir" transform="translate(16 14)"/>
+            <use href="#fir" transform="translate(30 31) scale(.78)"/>
+            <use href="#fir" transform="translate(39 9) scale(.91 1.1)"/>
+            <use href="#fir" transform="translate(55 30) scale(.77)"/>
+            <use href="#fir" transform="translate(67 41) scale(.66)"/>
+          </g>
+        </defs>
+        <g class="birds" stroke="#6b7ca3" fill="none" stroke-width="1.8" stroke-linecap="round">
+          <path d="M664 95q7-3 13 3 1-6 10-9m15-26q8-2 16 4 2-7 12-11m-7 52q6-2 10 2 2-4 8-6"/>
+        </g>
+        <path fill="#d8cada" d="M0 152Q111 162 230 207T413 232Q459 214 489 220T546 234Q607 242 669 209T805 182L1019 165Q1192 106 1440 43V310H0Z"/>
+        <path fill="#b8bfdf" d="M0 110q74 4 162 65t120 43c37-14 56-6 91 2s67 6 115 23q56 19 104 26l76-14 80-24q83-16 135-52t117 2q55 28 132 6c44-11 121-61 167-67s77-18 141-51v255H0Z"/>
+        <path fill="url(#hills)" d="M0 158c95 24 133 84 229 87s93-3 181 19l147 18h127q20-18 83-21c88-4 121-54 169-59 146-11 259 63 380-21 32-22 80-29 124-53v203H0Z"/>
+        <path fill="url(#water)" d="M0 280H1440V440H0Z"/>
+        <path stroke="#fff7db" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9" d="M566 284h88m-68 6h54m-87 7h43m14 1h61m-91 11h61m-85 9h39m28 6h63m-93 13h29m-118 2h56m17 14h86m-122 22h63m-132-12h35m160 24h50m-155 14h63m-76 17h56"/>
+        <path fill="#839aca" d="M0 198c58 14 97 28 151 51s74 9 142 30l142 25-9 2H0ZM1440 221l-302 39-97-24-158 38-160 19h717Z"/>
+        <g fill="#697fb1">
+          <use href="#grove" transform="translate(73 234) scale(.65)"/>
+          <use href="#grove" transform="translate(131 255) scale(.41)"/>
+          <use href="#grove" transform="translate(197 276) scale(.27)"/>
+          <use href="#grove" transform="translate(1270 230) scale(.61)"/>
+          <path d="M0 233c112 40 185 53 245 60q15 2 56 19l62 6H0ZM1440 161c-75 72-146 109-257 108l-131 30-226 18-41 8h655Z"/>
+        </g>
+        <g fill="url(#shore)">
+          <path d="M0 236q74 38 149 70t139 38q84 16 183 43l-96 5H0ZM1440 226c-91 43-153 63-250 81s-174 25-248 40l-57 14-123 17-29 9h707Z"/>
+        </g>
+        <g fill="#50689c">
+          <use href="#grove" transform="translate(20 226) scale(1.12)"/>
+          <use href="#grove" transform="translate(119 259) scale(.8)"/>
+          <use href="#grove" transform="translate(174 303) scale(.47)"/>
+          <use href="#grove" transform="translate(220 313) scale(.42)"/>
+          <use href="#grove" transform="translate(1190 264) scale(.85)"/>
+          <use href="#grove" transform="translate(1251 233) scale(.93)"/>
+          <use href="#grove" transform="translate(1325 173) scale(1.6)"/>
+        </g>
+        <g fill="#354e82">
+          <path d="M0 281l96 47 64 13 105 39 161 28 57 15 70 17H0ZM1440 267l-141 49-145 29-141 36-189 37-113 22h729Z"/>
+          <use href="#grove" transform="translate(-55 87) scale(3)"/>
+          <use href="#grove" transform="translate(126 267) scale(1.25)"/>
+          <use href="#grove" transform="translate(220 339) scale(.76)"/>
+          <use href="#grove" transform="translate(1162 277) scale(1.08)"/>
+          <use href="#grove" transform="translate(1231 211) scale(1.48)"/>
+          <use href="#grove" transform="translate(1303 114) scale(2.51)"/>
+        </g>
+      </svg>
+    </div>
+
+    <section id="features" class="wrap section" aria-labelledby="features-title">
+      <div class="features-copy">
+        <p class="eyebrow">기능 소개</p>
+        <h2 id="features-title">나만의 속도로,<br>때로는 함께 채워요.</h2>
+        <div class="choices" role="radiogroup" aria-label="미리 볼 앱 화면">
+          <label>
+            <input type="radio" name="screen" id="progress" checked>
+            <span><b>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 20V12M10 20V6M16 20V9M22 20V3"/>
+              </svg>
+              목표 현황</b><span>이번 주 드럼 연습 목표 2시간 중 1시간 20분을 채웠다면, 남은 이틀은 하루 20분씩 연습하면 돼요.</span></span>
+          </label>
+          <label>
+            <input type="radio" name="screen" id="timer">
+            <span><b>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l2 1m4-7 2-2"/>
+              </svg>
+              타이머</b><span>시작 버튼을 누르고 하던 일에 집중하세요. 타이머를 깜빡했다면 나중에 날짜와 시간을 직접 입력할 수 있어요.</span></span>
+          </label>
+          <label>
+            <input type="radio" name="screen" id="group">
+            <span><b>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3.4"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3 3 0 0 1 0 6m2 4q4 1 4 5"/>
+              </svg>
+              그룹 목표</b><span>친구를 초대해 독서 모임을 만들어 보세요. 각자 책을 읽은 시간이 모여 하나의 목표를 채워요.</span></span>
+          </label>
+        </div>
+      </div>
+      <div class="preview">
+        <div class="phone" aria-live="polite">
+          <img src="about/02-goal-progress.png" width="1290" height="2796" alt="목표 현황 예시: 드럼 연습 진행률, 하루 권장 시간과 과거 달성 그래프">
+          <img class="timer" src="about/03-timer.png" width="1290" height="2796" alt="타이머 예시: 경과 시간 12분 34초와 일시 정지, 정지 버튼">
+          <img class="group" src="about/05-group-progress.png" width="1290" height="2796" alt="그룹 목표 예시: 독서 모임의 세 멤버가 함께 채운 4시간 50분과 개인별 기여 시간">
+        </div>
+      </div>
+    </section>
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>회원가입 없이 쓸 수 있나요?</summary>
+          <p>네. 개인 목표를 만들고 시간을 기록하는 데는 로그인이 필요 없어요. 이때 기록은 기기에만 저장돼요. 기록을 백업하거나 그룹에 참여할 때는 로그인해 주세요.</p>
+        </details>
+        <details>
+          <summary>목표 기간은 어떻게 정하나요?</summary>
+          <p>매일 30분 독서처럼 매일, 매주, 매월 반복되는 목표를 만들 수 있어요. 시험 준비처럼 기간이 정해진 일은 시작일과 종료일을 직접 선택하세요.</p>
+        </details>
+        <details>
+          <summary>그룹 멤버에게 개인 기록도 보이나요?</summary>
+          <p>아니요. 개인 기록과 그룹 기록은 따로 관리돼요. 초대 링크로 참여하는 비공개 그룹에서는 각 멤버가 그 그룹의 목표에 보탠 시간을 확인할 수 있어요.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="brand"><img src="about/icon.png" width="180" height="180" alt="">채움 타이머</div>
+    <nav aria-label="지원 및 정책">
+      <a href="support.html">고객지원</a>
+      <a href="privacy-policy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+    </nav>
+  </footer>
+</body>
+</html>
